@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, type Operation, type ProductChange } from "./api";
+import { api, demo, type Operation, type ProductChange } from "./api";
+import type { EngineState } from "./demo";
 import { clock } from "./format";
 import { Decide, type Settings } from "./screens/Decide";
 import { Lab } from "./screens/Lab";
@@ -39,7 +40,7 @@ export function App() {
         setOperation(o);
         setError("");
       },
-      () => setError("The simulation server is not answering. Start it with: uv run python -m dispatchsim"),
+      () => setError(api.unavailable),
     ),
     [settings.max_risk, settings.max_extra_delay],
   );
@@ -105,8 +106,23 @@ export function App() {
       <footer className="foot">
         Streets and driving times around Eindhoven are real (OpenStreetMap, OSRM). Orders, products, depot times and
         delivery windows are synthetic.
+        {demo && <DemoNote />}
       </footer>
     </>
+  );
+}
+
+function DemoNote() {
+  const [state, setState] = useState<EngineState>("loading");
+  useEffect(() => demo!.watch(setState), []);
+  return (
+    <p>
+      This demo runs the Python engine in your browser. What you do here is not sent to a server and is gone when you
+      reload.
+      <span role="status" className={state}>
+        {{ loading: "Starting the simulation engine…", ready: "", failed: api.unavailable }[state]}
+      </span>
+    </p>
   );
 }
 

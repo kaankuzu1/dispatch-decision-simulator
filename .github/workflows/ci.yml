@@ -50,3 +50,23 @@ jobs:
           curl --silent --fail http://localhost:8470/api/operation | grep -q '"wait":4'
       - if: failure()
         run: docker compose logs
+
+  demo:
+    if: github.event_name == 'push'
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    concurrency: { group: pages }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build:demo
+        working-directory: frontend
+      - run: pipx install uv && uv run --frozen python -m scripts.build_demo
+        working-directory: backend
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: frontend/dist-demo }
+      - id: deploy
+        uses: actions/deploy-pages@v4

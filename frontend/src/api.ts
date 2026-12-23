@@ -1,3 +1,5 @@
+import { createDemo } from "./demo";
+
 export type Option = {
   wait: number;
   pursue: string[];
@@ -172,19 +174,37 @@ async function call<T>(path: string, body?: unknown, init: RequestInit = {}): Pr
   return response.status === 204 ? (undefined as T) : response.json();
 }
 
-export const api = {
-  operation: (maxRisk: number, maxExtraDelay: number) =>
-    call<Operation>(`/operation?max_risk=${maxRisk}&max_extra_delay=${maxExtraDelay}`),
-  simulate: (truck: string, ask: Ask, signal?: AbortSignal) =>
-    call<Truck>(`/trucks/${truck}/simulate`, ask, { signal }),
-  network: (truck: string) => call<Network>(`/trucks/${truck}/network`),
-  replay: (truck: string, ask: Ask & { wait: number | null; future: string; index: number }, signal?: AbortSignal) =>
-    call<Replay>(`/trucks/${truck}/replay`, ask, { signal }),
-  decide: (ask: Ask & { truck: string; wait: number }) => call<Decision>("/decisions", ask),
-  clearDecisions: () => call<void>("/decisions", undefined, { method: "DELETE" }),
-  strategies: () => call<Strategy[]>("/strategies"),
-  experiments: () => call<Experiment[]>("/experiments"),
-  experiment: (id: number) => call<Experiment>(`/experiments/${id}`),
-  startExperiment: (ask: ExperimentConfig & { operations_csv?: string }) =>
-    call<Experiment>("/experiments", ask),
+export type Api = {
+  /** Shown when the first request gets no answer. */
+  unavailable: string;
+  operation(maxRisk: number, maxExtraDelay: number): Promise<Operation>;
+  simulate(truck: string, ask: Ask, signal?: AbortSignal): Promise<Truck>;
+  network(truck: string): Promise<Network>;
+  replay(
+    truck: string, ask: Ask & { wait: number | null; future: string; index: number }, signal?: AbortSignal,
+  ): Promise<Replay>;
+  decide(ask: Ask & { truck: string; wait: number }): Promise<Decision>;
+  clearDecisions(): Promise<void>;
+  strategies(): Promise<Strategy[]>;
+  experiments(): Promise<Experiment[]>;
+  startExperiment(ask: ExperimentConfig & { operations_csv?: string }): Promise<Experiment>;
+  /** Link to a file: "template", "3-results" or "3-operations". */
+  csv(name: string): string;
 };
+
+const server: Api = {
+  unavailable: "The simulation server is not answering. Start it with: uv run python -m dispatchsim",
+  operation: (maxRisk, maxExtraDelay) => call(`/operation?max_risk=${maxRisk}&max_extra_delay=${maxExtraDelay}`),
+  simulate: (truck, ask, signal) => call(`/trucks/${truck}/simulate`, ask, { signal }),
+  network: (truck) => call(`/trucks/${truck}/network`),
+  replay: (truck, ask, signal) => call(`/trucks/${truck}/replay`, ask, { signal }),
+  decide: (ask) => call("/decisions", ask),
+  clearDecisions: () => call("/decisions", undefined, { method: "DELETE" }),
+  strategies: () => call("/strategies"),
+  experiments: () => call("/experiments"),
+  startExperiment: (ask) => call("/experiments", ask),
+  csv: (name) => `/api/experiments/${name.replace("-", "/")}.csv`,
+};
+
+export const demo = import.meta.env.MODE === "demo" ? createDemo() : null;
+export const api: Api = demo ?? server;

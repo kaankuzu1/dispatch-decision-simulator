@@ -219,7 +219,8 @@ export function Decide(props: {
         </section>
 
         <p className="hint">
-          {plural(result.simulations, "simulation")} in {number(result.milliseconds, 0)} ms: the same{" "}
+          {plural(result.simulations, "simulation")}
+          {result.milliseconds > 0 && ` in ${number(result.milliseconds, 0)} ms`}: the same{" "}
           {number(settings.scenarios, 0)} possible futures for each of the 16 waits.
         </p>
       </aside>

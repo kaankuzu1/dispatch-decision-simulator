@@ -90,7 +90,7 @@ export function Lab() {
               }}
             />
           </label>
-          <a href="/api/experiments/template.csv" download>Download an example CSV</a>
+          <a href={api.csv("template")} download="operations-template.csv">Download an example CSV</a>
           <Field label="Futures per truck" value={config.futures} min={20} max={1000} step={10} onChange={(v) => set("futures", v)} />
           <Field label="Random seed" value={config.seed} min={0} max={2147483647} step={1} onChange={(v) => set("seed", v)} />
         </fieldset>
@@ -187,8 +187,8 @@ function Results({ run, onReuse }: { run: Experiment; onReuse: () => void }) {
           </p>
         </div>
         <div className="actions">
-          <a className="button quiet" href={`/api/experiments/${run.id}/results.csv`}>Download results</a>
-          <a className="button quiet" href={`/api/experiments/${run.id}/operations.csv`}>Download operations</a>
+          <a className="button quiet" href={api.csv(`${run.id}-results`)} download={`experiment-${run.id}-results.csv`}>Download results</a>
+          <a className="button quiet" href={api.csv(`${run.id}-operations`)} download={`experiment-${run.id}-operations.csv`}>Download operations</a>
           {run.source === "generated" && <button className="quiet" onClick={onReuse}>Reuse settings</button>}
         </div>
       </div>

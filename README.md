@@ -4,6 +4,8 @@ A truck is about to leave the fulfilment centre and a few orders are still missi
 
 This project answers one question: **how many minutes, from 0 to 15, should this truck wait?** It plays every option against the same 1,000 simulated futures, follows the effect all the way to each customer's door, and recommends the wait that completes the most orders while staying inside the delay risk you accept.
 
+**[Try the live demo](https://kaankuzu1.github.io/dispatch-decision-simulator/)**. It runs the real engine in your browser, with nothing to install.
+
 ![Decision Simulator: orders completed, risk and extra delay for every wait from 0 to 15 minutes](docs/decision-simulator.jpg)
 
 The idea comes from Picnic Engineering's article [Our vision of building an Intelligent Control Center for Fulfilment](https://jobs.picnic.app/en/blogs/our-vision-of-building-an-intelligent-control-center-for-fulfilment). This is an independent project. It is not affiliated with Picnic and uses none of their data.
@@ -90,6 +92,10 @@ The fourth screen, the **Decision Simulator**, is at the top of this page. You c
 
 ## Run it
 
+The [live demo](https://kaankuzu1.github.io/dispatch-decision-simulator/) needs no setup. It loads the same Python engine into the page with [Pyodide](https://pyodide.org), so there is no server behind it, and decisions and experiments last until you reload. Decisions take longer there than on a server (about 0.1 seconds instead of 23 ms).
+
+To run the full app with stored decisions and experiments, use one of the options below.
+
 With Docker (includes PostgreSQL):
 
 ```bash
@@ -148,8 +154,8 @@ There is no machine learning. Forecasts are triangular distributions (earliest, 
 
 | Folder | Contents |
 |---|---|
-| `backend/dispatchsim` | Simulation, optimiser, strategies, route solver, FastAPI service |
-| `backend/scripts` | Benchmark, routing validation, network builder |
+| `backend/dispatchsim` | Simulation, optimiser, strategies, route solver, FastAPI service, browser demo entry point |
+| `backend/scripts` | Benchmark, routing validation, network builder, demo builder |
 | `frontend` | React and TypeScript app with MapLibre and ECharts |
 | `results` | Output of the benchmark and the routing validation |
 

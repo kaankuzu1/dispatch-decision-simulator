@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import csv
 import io
-import multiprocessing
 import time
 from collections.abc import Callable, Iterable
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, field, replace
 
 import numpy as np
@@ -144,6 +142,10 @@ def run(
     if workers <= 1:
         collect(map(_job, jobs))
     else:
+        # Imported here because the browser demo has no processes to import.
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+
         context = multiprocessing.get_context("spawn")
         with ProcessPoolExecutor(workers, mp_context=context) as pool:
             collect(pool.map(_job, jobs, chunksize=4))
