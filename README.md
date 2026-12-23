@@ -8,7 +8,29 @@ This project answers one question: **how many minutes, from 0 to 15, should this
 
 ![Decision Simulator: orders completed, risk and extra delay for every wait from 0 to 15 minutes](docs/decision-simulator.jpg)
 
-The idea comes from Picnic Engineering's article [Our vision of building an Intelligent Control Center for Fulfilment](https://jobs.picnic.app/en/blogs/our-vision-of-building-an-intelligent-control-center-for-fulfilment). This is an independent project. It is not affiliated with Picnic and uses none of their data.
+## What inspired this
+
+It is 17:00. A truck full of groceries is ready to leave, but one product in one customer's order has not arrived yet. Do you hold the truck?
+
+I built this after reading [Our vision of building an Intelligent Control Center for Fulfilment](https://jobs.picnic.app/en/blogs/our-vision-of-building-an-intelligent-control-center-for-fulfilment) by Leah Bekkering, published by Picnic Engineering in July 2026. The 17:00 scene is my own example, but the problem is theirs. Picnic had a UX researcher interview the controllers who run its automated fulfilment centre, and one of the three core problems that came out was unclear outcomes. A controller can wait for a product to be restocked and risk a late shipment, or cancel it for the customer and let the truck leave on time, and it is not always obvious afterwards which was right.
+
+The article is open about why this is hard. The effect on the customer only shows up after the truck has left the building, and it is not clear how to weigh "a delivery that arrives late, or a delivery that arrives incomplete". It names simulating a decision before it is taken as a later step in Picnic's plans.
+
+This project tries that step on that one decision:
+
+| Difficulty described in the article | What this project does |
+|---|---|
+| It is unclear whether waiting was the right call | Plays every wait from 0 to 15 minutes against the same futures and shows the difference |
+| The impact appears downstream, after the truck leaves | Follows the truck to the hub, the vans and each customer's delivery window |
+| Late and incomplete are hard to weigh against each other | Does not hide the choice in one score: you set the delay risk you accept, and it completes as many orders as it can within that |
+
+Other work shows that both sides of the choice matter:
+
+- **An incomplete order costs more than the missing item.** In data from a large grocery retailer, customers whose online order was not fulfilled as expected took 7.22% longer on average to order again ([Amorim, Eng-Larsson and Rooderkerk, 2025](https://doi.org/10.1016/j.jretai.2025.04.008)).
+- **There is little room to be late.** Picnic has described giving customers a [20-minute window](https://jobs.picnic.app/en/blogs/optimal-drop-times-using-machine-learning) on the day of delivery. The simulated customers here get 20-minute windows too.
+- **Public transport has the same question.** Whether a bus should wait for a delayed train is known as the delay management problem, and it is also studied as a trade-off between two goals ([Ginkel and Schöbel, 2007](https://doi.org/10.1287/trsc.1070.0212)).
+
+This is an independent project. It is not affiliated with or endorsed by Picnic, and it uses none of their data.
 
 ## Results
 
