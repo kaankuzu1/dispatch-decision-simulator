@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8470:8470"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://dispatch:dispatch@db/dispatch
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dispatch
+      POSTGRES_PASSWORD: dispatch # only reachable inside this compose network
+      POSTGRES_DB: dispatch
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dispatch"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

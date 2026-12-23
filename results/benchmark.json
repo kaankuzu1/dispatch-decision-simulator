@@ -1,0 +1,1579 @@
+{
+ "settings": {
+  "operations": 1000,
+  "futures": 300,
+  "error_operations": 250,
+  "workers": 4,
+  "seed": 2026,
+  "max_risk": 0.05,
+  "scenarios": 1000,
+  "missing_orders_per_truck": 3.6
+ },
+ "summary": [
+  {
+   "strategy": "immediate",
+   "name": "Immediate Dispatch",
+   "operations": 1000,
+   "missing_completed": 0.0,
+   "order_completion": 0.9645522755469781,
+   "completed_per_truck": 0.0,
+   "newly_late_per_truck": 0.0,
+   "risk": 0.0,
+   "over_limit": 0.0,
+   "extra_delay": 0.0,
+   "p95_extra_delay": 0.0,
+   "failed_waiting": 0.0,
+   "mean_hold": 0.0,
+   "decision_ms": 0.004624991561286151
+  },
+  {
+   "strategy": "fixed",
+   "name": "Fixed Wait",
+   "operations": 1000,
+   "missing_completed": 0.23008425925925924,
+   "order_completion": 0.972708238970178,
+   "completed_per_truck": 0.8283033333333333,
+   "newly_late_per_truck": 2.21245,
+   "risk": 0.17737666666666665,
+   "over_limit": 0.583,
+   "extra_delay": 6.99477058811038,
+   "p95_extra_delay": 36.84730564734671,
+   "failed_waiting": 0.9272666666666667,
+   "mean_hold": 4.896988639445252,
+   "decision_ms": 0.004417001036927104
+  },
+  {
+   "strategy": "everything",
+   "name": "Wait for Everything",
+   "operations": 1000,
+   "missing_completed": 1.0,
+   "order_completion": 1.0,
+   "completed_per_truck": 3.6,
+   "newly_late_per_truck": 15.643763333333334,
+   "risk": 0.49262333333333336,
+   "over_limit": 0.877,
+   "extra_delay": 75.23821876195919,
+   "p95_extra_delay": 257.74531758599903,
+   "failed_waiting": 0.0,
+   "mean_hold": 11.277308556191628,
+   "decision_ms": 0.0012499949662014842
+  },
+  {
+   "strategy": "buffer",
+   "name": "Buffer-Based",
+   "operations": 1000,
+   "missing_completed": 0.33458055555555555,
+   "order_completion": 0.9764123948876504,
+   "completed_per_truck": 1.20449,
+   "newly_late_per_truck": 0.5767100000000001,
+   "risk": 0.08984333333333333,
+   "over_limit": 0.59,
+   "extra_delay": 1.560091857724155,
+   "p95_extra_delay": 8.708808472777685,
+   "failed_waiting": 0.6307333333333334,
+   "mean_hold": 5.111399533121769,
+   "decision_ms": 0.0076669966802001
+  },
+  {
+   "strategy": "simulator",
+   "name": "Simulator",
+   "operations": 1000,
+   "missing_completed": 0.2371962962962963,
+   "order_completion": 0.9729603444993665,
+   "completed_per_truck": 0.8539066666666666,
+   "newly_late_per_truck": 0.05154,
+   "risk": 0.014666666666666668,
+   "over_limit": 0.053,
+   "extra_delay": 0.1236415504737522,
+   "p95_extra_delay": 0.11260817075315051,
+   "failed_waiting": 0.15540333333333334,
+   "mean_hold": 3.12541191821663,
+   "decision_ms": 31.733583498862572
+  },
+  {
+   "strategy": "oracle",
+   "name": "Perfect foresight",
+   "operations": 1000,
+   "missing_completed": 0.6202351851851853,
+   "order_completion": 0.9865382014874915,
+   "completed_per_truck": 2.2328466666666666,
+   "newly_late_per_truck": 0.0,
+   "risk": 0.0,
+   "over_limit": 0.0,
+   "extra_delay": 0.03581881134289408,
+   "p95_extra_delay": 0.03201509332067179,
+   "failed_waiting": 0.3333666666666667,
+   "mean_hold": 6.879799331539248,
+   "decision_ms": 0.0
+  }
+ ],
+ "by_hub_buffer": [
+  {
+   "label": "under 2 min",
+   "summary": [
+    {
+     "strategy": "immediate",
+     "name": "Immediate Dispatch",
+     "operations": 246,
+     "missing_completed": 0.0,
+     "order_completion": 0.9643226885402565,
+     "completed_per_truck": 0.0,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.0,
+     "p95_extra_delay": 0.0,
+     "failed_waiting": 0.0,
+     "mean_hold": 0.0,
+     "decision_ms": 0.00462500611320138
+    },
+    {
+     "strategy": "fixed",
+     "name": "Fixed Wait",
+     "operations": 246,
+     "missing_completed": 0.24313244047619048,
+     "order_completion": 0.9729970003450931,
+     "completed_per_truck": 0.8855555555555555,
+     "newly_late_per_truck": 6.615121951219512,
+     "risk": 0.44932249322493223,
+     "over_limit": 1.0,
+     "extra_delay": 21.79960192781698,
+     "p95_extra_delay": 111.20093262307536,
+     "failed_waiting": 0.9131842818428185,
+     "mean_hold": 4.871062693830779,
+     "decision_ms": 0.004291505319997668
+    },
+    {
+     "strategy": "everything",
+     "name": "Wait for Everything",
+     "operations": 246,
+     "missing_completed": 1.0,
+     "order_completion": 1.0,
+     "completed_per_truck": 3.6422764227642275,
+     "newly_late_per_truck": 32.90121951219512,
+     "risk": 0.8031029810298103,
+     "over_limit": 1.0,
+     "extra_delay": 177.86978080922228,
+     "p95_extra_delay": 530.695326028849,
+     "failed_waiting": 0.0,
+     "mean_hold": 11.193250491937423,
+     "decision_ms": 0.0012499949662014842
+    },
+    {
+     "strategy": "buffer",
+     "name": "Buffer-Based",
+     "operations": 246,
+     "missing_completed": 0.0,
+     "order_completion": 0.9643226885402565,
+     "completed_per_truck": 0.0,
+     "newly_late_per_truck": 0.09995934959349594,
+     "risk": 0.0306639566395664,
+     "over_limit": 0.2032520325203252,
+     "extra_delay": 0.2783414085591699,
+     "p95_extra_delay": 1.7957592387928685,
+     "failed_waiting": 0.2804878048780488,
+     "mean_hold": 0.2804878048780488,
+     "decision_ms": 0.007416994776576757
+    },
+    {
+     "strategy": "simulator",
+     "name": "Simulator",
+     "operations": 246,
+     "missing_completed": 0.0029017857142857144,
+     "order_completion": 0.9644262164529744,
+     "completed_per_truck": 0.01056910569105691,
+     "newly_late_per_truck": 0.0011788617886178863,
+     "risk": 0.0005420054200542005,
+     "over_limit": 0.0040650406504065045,
+     "extra_delay": 0.002559942471987521,
+     "p95_extra_delay": 0.007985208051691159,
+     "failed_waiting": 0.001734417344173442,
+     "mean_hold": 0.03075682096718484,
+     "decision_ms": 31.4703960029874
+    },
+    {
+     "strategy": "oracle",
+     "name": "Perfect foresight",
+     "operations": 246,
+     "missing_completed": 0.32635416666666667,
+     "order_completion": 0.9759661277906082,
+     "completed_per_truck": 1.1886720867208673,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.024984005493926074,
+     "p95_extra_delay": 0.006531977277167861,
+     "failed_waiting": 0.33220867208672084,
+     "mean_hold": 3.597324540361654,
+     "decision_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "2 to 6 min",
+   "summary": [
+    {
+     "strategy": "immediate",
+     "name": "Immediate Dispatch",
+     "operations": 258,
+     "missing_completed": 0.0,
+     "order_completion": 0.9656276198460483,
+     "completed_per_truck": 0.0,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.0,
+     "p95_extra_delay": 0.0,
+     "failed_waiting": 0.0,
+     "mean_hold": 0.0,
+     "decision_ms": 0.00462500611320138
+    },
+    {
+     "strategy": "fixed",
+     "name": "Fixed Wait",
+     "operations": 258,
+     "missing_completed": 0.23945306725794532,
+     "order_completion": 0.9738581917028681,
+     "completed_per_truck": 0.8371576227390182,
+     "newly_late_per_truck": 1.9833850129198964,
+     "risk": 0.20708010335917315,
+     "over_limit": 0.9186046511627907,
+     "extra_delay": 5.562718981846048,
+     "p95_extra_delay": 33.81446101271742,
+     "failed_waiting": 0.9240439276485788,
+     "mean_hold": 4.884164941962399,
+     "decision_ms": 0.004521003575064242
+    },
+    {
+     "strategy": "everything",
+     "name": "Wait for Everything",
+     "operations": 258,
+     "missing_completed": 1.0,
+     "order_completion": 1.0,
+     "completed_per_truck": 3.496124031007752,
+     "newly_late_per_truck": 17.82198966408269,
+     "risk": 0.5918346253229974,
+     "over_limit": 0.9767441860465116,
+     "extra_delay": 78.89093642085683,
+     "p95_extra_delay": 297.2120438170775,
+     "failed_waiting": 0.0,
+     "mean_hold": 10.998685809654328,
+     "decision_ms": 0.0012090022210031748
+    },
+    {
+     "strategy": "buffer",
+     "name": "Buffer-Based",
+     "operations": 258,
+     "missing_completed": 0.12089430894308943,
+     "order_completion": 0.9697830449914895,
+     "completed_per_truck": 0.42266149870801034,
+     "newly_late_per_truck": 0.7637338501291989,
+     "risk": 0.1256201550387597,
+     "over_limit": 0.813953488372093,
+     "extra_delay": 2.057452047985974,
+     "p95_extra_delay": 12.297618101340849,
+     "failed_waiting": 0.9625064599483204,
+     "mean_hold": 3.3427043974531836,
+     "decision_ms": 0.007791997632011771
+    },
+    {
+     "strategy": "simulator",
+     "name": "Simulator",
+     "operations": 258,
+     "missing_completed": 0.048288987435328896,
+     "order_completion": 0.9672874272794248,
+     "completed_per_truck": 0.16882428940568475,
+     "newly_late_per_truck": 0.012338501291989663,
+     "risk": 0.004896640826873386,
+     "over_limit": 0.01937984496124031,
+     "extra_delay": 0.02445230261866004,
+     "p95_extra_delay": 0.02977050078215504,
+     "failed_waiting": 0.037080103359173125,
+     "mean_hold": 0.5116386254520641,
+     "decision_ms": 31.960854001226835
+    },
+    {
+     "strategy": "oracle",
+     "name": "Perfect foresight",
+     "operations": 258,
+     "missing_completed": 0.5563968957871397,
+     "order_completion": 0.9847523054645225,
+     "completed_per_truck": 1.9452325581395349,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.036772815261648245,
+     "p95_extra_delay": 0.02060752670077812,
+     "failed_waiting": 0.36201550387596904,
+     "mean_hold": 5.888494679257197,
+     "decision_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "6 to 10 min",
+   "summary": [
+    {
+     "strategy": "immediate",
+     "name": "Immediate Dispatch",
+     "operations": 240,
+     "missing_completed": 0.0,
+     "order_completion": 0.9637436066655667,
+     "completed_per_truck": 0.0,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.0,
+     "p95_extra_delay": 0.0,
+     "failed_waiting": 0.0,
+     "mean_hold": 0.0,
+     "decision_ms": 0.004666493623517454
+    },
+    {
+     "strategy": "fixed",
+     "name": "Fixed Wait",
+     "operations": 240,
+     "missing_completed": 0.21813803564656808,
+     "order_completion": 0.9716525050871694,
+     "completed_per_truck": 0.7989305555555556,
+     "newly_late_per_truck": 0.2936111111111111,
+     "risk": 0.05202777777777778,
+     "over_limit": 0.4166666666666667,
+     "extra_delay": 0.7898805529796075,
+     "p95_extra_delay": 3.198938669954468,
+     "failed_waiting": 0.9457083333333334,
+     "mean_hold": 4.932520533604764,
+     "decision_ms": 0.004437497409526259
+    },
+    {
+     "strategy": "everything",
+     "name": "Wait for Everything",
+     "operations": 240,
+     "missing_completed": 1.0,
+     "order_completion": 1.0,
+     "completed_per_truck": 3.6625,
+     "newly_late_per_truck": 8.939652777777779,
+     "risk": 0.40108333333333335,
+     "over_limit": 0.9041666666666667,
+     "extra_delay": 34.67279528062957,
+     "p95_extra_delay": 154.52451876921225,
+     "failed_waiting": 0.0,
+     "mean_hold": 11.55144027969637,
+     "decision_ms": 0.001291002263315022
+    },
+    {
+     "strategy": "buffer",
+     "name": "Buffer-Based",
+     "operations": 240,
+     "missing_completed": 0.43758437618505874,
+     "order_completion": 0.9796088379255349,
+     "completed_per_truck": 1.6026527777777777,
+     "newly_late_per_truck": 0.8995138888888888,
+     "risk": 0.1226388888888889,
+     "over_limit": 0.7958333333333333,
+     "extra_delay": 2.4503240913057933,
+     "p95_extra_delay": 13.356597157715756,
+     "failed_waiting": 0.8228888888888889,
+     "mean_hold": 7.111188973472014,
+     "decision_ms": 0.008000002708286047
+    },
+    {
+     "strategy": "simulator",
+     "name": "Simulator",
+     "operations": 240,
+     "missing_completed": 0.26106560485400077,
+     "order_completion": 0.9732089039212451,
+     "completed_per_truck": 0.9561527777777777,
+     "newly_late_per_truck": 0.08245833333333333,
+     "risk": 0.024625,
+     "over_limit": 0.09166666666666666,
+     "extra_delay": 0.19674484648932108,
+     "p95_extra_delay": 0.1965098282529358,
+     "failed_waiting": 0.23555555555555555,
+     "mean_hold": 3.7559248129980913,
+     "decision_ms": 32.01937449921388
+    },
+    {
+     "strategy": "oracle",
+     "name": "Perfect foresight",
+     "operations": 240,
+     "missing_completed": 0.7340728100113766,
+     "order_completion": 0.990358439201452,
+     "completed_per_truck": 2.6885416666666666,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.05100726290744583,
+     "p95_extra_delay": 0.06938603167373084,
+     "failed_waiting": 0.3684583333333334,
+     "mean_hold": 8.31977141306475,
+     "decision_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "10 min or more",
+   "summary": [
+    {
+     "strategy": "immediate",
+     "name": "Immediate Dispatch",
+     "operations": 256,
+     "missing_completed": 0.0,
+     "order_completion": 0.9644425610601741,
+     "completed_per_truck": 0.0,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.0,
+     "p95_extra_delay": 0.0,
+     "failed_waiting": 0.0,
+     "mean_hold": 0.0,
+     "decision_ms": 0.004540997906588018
+    },
+    {
+     "strategy": "fixed",
+     "name": "Fixed Wait",
+     "operations": 256,
+     "missing_completed": 0.21963885879378836,
+     "order_completion": 0.9722523563705473,
+     "completed_per_truck": 0.7919010416666666,
+     "newly_late_per_truck": 0.0115234375,
+     "risk": 0.0036328125,
+     "over_limit": 0.0,
+     "extra_delay": 0.028576889984442095,
+     "p95_extra_delay": 0.0,
+     "failed_waiting": 0.9267578125,
+     "mean_hold": 4.901514584654053,
+     "decision_ms": 0.004396002623252571
+    },
+    {
+     "strategy": "everything",
+     "name": "Wait for Everything",
+     "operations": 256,
+     "missing_completed": 1.0,
+     "order_completion": 1.0,
+     "completed_per_truck": 3.60546875,
+     "newly_late_per_truck": 3.1502864583333334,
+     "risk": 0.18010416666666668,
+     "over_limit": 0.6328125,
+     "extra_delay": 10.96453210530602,
+     "p95_extra_delay": 52.451857708926944,
+     "failed_waiting": 0.0,
+     "mean_hold": 11.381884098269824,
+     "decision_ms": 0.0012499949662014842
+    },
+    {
+     "strategy": "buffer",
+     "name": "Buffer-Based",
+     "operations": 256,
+     "missing_completed": 0.7701047309498014,
+     "order_completion": 0.9918255130081928,
+     "completed_per_truck": 2.7765885416666665,
+     "newly_late_per_truck": 0.5437239583333333,
+     "risk": 0.07990885416666667,
+     "over_limit": 0.54296875,
+     "extra_delay": 1.455935394237608,
+     "p95_extra_delay": 7.377667625144214,
+     "failed_waiting": 0.4527864583333333,
+     "mean_hold": 9.661314238068613,
+     "decision_ms": 0.007583497790619731
+    },
+    {
+     "strategy": "simulator",
+     "name": "Simulator",
+     "operations": 256,
+     "missing_completed": 0.6265149873600577,
+     "order_completion": 0.9867198294681152,
+     "completed_per_truck": 2.2588802083333333,
+     "newly_late_per_truck": 0.11045572916666667,
+     "risk": 0.02875,
+     "over_limit": 0.09765625,
+     "extra_delay": 0.27142323200231216,
+     "p95_extra_delay": 0.21797133433567925,
+     "failed_waiting": 0.34717447916666666,
+     "mean_hold": 8.142269608486439,
+     "decision_ms": 31.51418748893775
+    },
+    {
+     "strategy": "oracle",
+     "name": "Perfect foresight",
+     "operations": 256,
+     "missing_completed": 0.8594944023113038,
+     "order_completion": 0.9950039807894805,
+     "completed_per_truck": 3.0988802083333336,
+     "newly_late_per_truck": 0.0,
+     "risk": 0.0,
+     "over_limit": 0.0,
+     "extra_delay": 0.03102975217225009,
+     "p95_extra_delay": 0.032964208671845074,
+     "failed_waiting": 0.27270833333333333,
+     "mean_hold": 9.683127844634313,
+     "decision_ms": 0.0
+    }
+   ]
+  }
+ ],
+ "matched": {
+  "fixed": {
+   "same_risk": {
+    "risk": 0.17737666666666632,
+    "rule_completed": 0.23008425925925932,
+    "simulator_completed": 0.5746713152002457,
+    "gain": 1.4976559328758996,
+    "gain_95": [
+     1.3835172801695481,
+     1.6463539641247364
+    ]
+   },
+   "same_completion": {
+    "completed": 0.23008425925925932,
+    "rule_risk": 0.17737666666666632,
+    "simulator_risk": 0.01352935033725491,
+    "rule_newly_late": 2.2124499999999987,
+    "simulator_newly_late": 0.04770631730196084,
+    "rule_extra_delay": 6.994770588110385,
+    "simulator_extra_delay": 0.11497782899741854,
+    "reduction": 0.9784373353965238,
+    "reduction_95": [
+     0.971141086673544,
+     0.9833744810548584
+    ]
+   }
+  },
+  "buffer": {
+   "same_risk": {
+    "risk": 0.0898433333333333,
+    "rule_completed": 0.33458055555555616,
+    "simulator_completed": 0.44611649463671366,
+    "gain": 0.3333604933973433,
+    "gain_95": [
+     0.29476015648221054,
+     0.37273494341145896
+    ]
+   },
+   "same_completion": {
+    "completed": 0.33458055555555616,
+    "rule_risk": 0.0898433333333333,
+    "simulator_risk": 0.04162651203976129,
+    "rule_newly_late": 0.5767099999999996,
+    "simulator_newly_late": 0.20581362621040367,
+    "rule_extra_delay": 1.5600918577241538,
+    "simulator_extra_delay": 0.5079358954540466,
+    "reduction": 0.6431245752450906,
+    "reduction_95": [
+     0.601732684705717,
+     0.6838292354132389
+    ]
+   }
+  }
+ },
+ "simple_rules": {
+  "immediate": {
+   "better": 0.0,
+   "same": 0.534,
+   "worse": 0.064,
+   "trade": 0.402
+  },
+  "fixed": {
+   "better": 0.0,
+   "same": 0.038,
+   "worse": 0.232,
+   "trade": 0.73
+  },
+  "everything": {
+   "better": 0.002,
+   "same": 0.114,
+   "worse": 0.0,
+   "trade": 0.884
+  },
+  "buffer": {
+   "better": 0.001,
+   "same": 0.274,
+   "worse": 0.255,
+   "trade": 0.47
+  },
+  "price_of_a_late_customer": [
+   {
+    "price": 0,
+    "winner": "everything",
+    "value": {
+     "immediate": 0.0,
+     "fixed": 0.8283033333333333,
+     "everything": 3.6,
+     "buffer": 1.20449,
+     "simulator": 0.8539066666666667
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 1.0,
+      "value": 3.33385666666665
+     },
+     "fixed": {
+      "setting": 15,
+      "value": 3.337959999999993
+     },
+     "buffer": {
+      "setting": 12,
+      "value": 3.347143333333328
+     }
+    }
+   },
+   {
+    "price": 0.1,
+    "winner": "everything",
+    "value": {
+     "immediate": 0.0,
+     "fixed": 0.6070583333333334,
+     "everything": 2.0356236666666665,
+     "buffer": 1.146819,
+     "simulator": 0.8487526666666667
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.7,
+      "value": 2.2421693333333272
+     },
+     "fixed": {
+      "setting": 15,
+      "value": 1.9994439999999907
+     },
+     "buffer": {
+      "setting": 10,
+      "value": 2.0859556666666625
+     }
+    }
+   },
+   {
+    "price": 0.25,
+    "winner": "buffer",
+    "value": {
+     "immediate": 0.0,
+     "fixed": 0.27519083333333333,
+     "everything": -0.31094083333333333,
+     "buffer": 1.0603125,
+     "simulator": 0.8410216666666667
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.4,
+      "value": 1.6907150000000022
+     },
+     "fixed": {
+      "setting": 9,
+      "value": 0.4918316666666651
+     },
+     "buffer": {
+      "setting": 3,
+      "value": 1.2645741666666677
+     }
+    }
+   },
+   {
+    "price": 0.5,
+    "winner": "buffer",
+    "value": {
+     "immediate": 0.0,
+     "fixed": -0.2779216666666667,
+     "everything": -4.221881666666667,
+     "buffer": 0.916135,
+     "simulator": 0.8281366666666667
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.25,
+      "value": 1.3511850000000019
+     },
+     "fixed": {
+      "setting": 0,
+      "value": 0.0
+     },
+     "buffer": {
+      "setting": 1,
+      "value": 0.9214516666666672
+     }
+    }
+   },
+   {
+    "price": 1,
+    "winner": "simulator",
+    "value": {
+     "immediate": 0.0,
+     "fixed": -1.3841466666666669,
+     "everything": -12.043763333333333,
+     "buffer": 0.62778,
+     "simulator": 0.8023666666666667
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.15,
+      "value": 1.0456600000000023
+     },
+     "fixed": {
+      "setting": 0,
+      "value": 0.0
+     },
+     "buffer": {
+      "setting": -1,
+      "value": 0.6834533333333339
+     }
+    }
+   },
+   {
+    "price": 2,
+    "winner": "simulator",
+    "value": {
+     "immediate": 0.0,
+     "fixed": -3.596596666666666,
+     "everything": -27.687526666666663,
+     "buffer": 0.051070000000000004,
+     "simulator": 0.7508266666666666
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.1,
+      "value": 0.8197700000000012
+     },
+     "fixed": {
+      "setting": 0,
+      "value": 0.0
+     },
+     "buffer": {
+      "setting": -3,
+      "value": 0.4886700000000001
+     }
+    }
+   },
+   {
+    "price": 5,
+    "winner": "simulator",
+    "value": {
+     "immediate": 0.0,
+     "fixed": -10.233946666666666,
+     "everything": -74.61881666666666,
+     "buffer": -1.67906,
+     "simulator": 0.5962066666666666
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.05,
+      "value": 0.59419
+     },
+     "fixed": {
+      "setting": 0,
+      "value": 0.0
+     },
+     "buffer": {
+      "setting": -4,
+      "value": 0.32742000000000004
+     }
+    }
+   },
+   {
+    "price": 10,
+    "winner": "simulator",
+    "value": {
+     "immediate": 0.0,
+     "fixed": -21.296196666666667,
+     "everything": -152.83763333333334,
+     "buffer": -4.56261,
+     "simulator": 0.3385066666666667
+    },
+    "tuned": {
+     "simulator": {
+      "setting": 0.03,
+      "value": 0.45445666666666656
+     },
+     "fixed": {
+      "setting": 0,
+      "value": 0.0
+     },
+     "buffer": {
+      "setting": -5,
+      "value": 0.23352333333333308
+     }
+    }
+   }
+  ]
+ },
+ "forecast_errors": {
+  "prep": [
+   {
+    "factor": 0.5,
+    "buffer": {
+     "missing_completed": 0.5487012987012987,
+     "risk": 0.0606,
+     "newly_late_per_truck": 0.346,
+     "extra_delay": 0.920676835164158,
+     "failed_waiting": 0.36297333333333337,
+     "over_limit": 0.424
+    },
+    "simulator": {
+     "missing_completed": 0.2948088023088023,
+     "risk": 0.00272,
+     "newly_late_per_truck": 0.006626666666666667,
+     "extra_delay": 0.01564027865387268,
+     "failed_waiting": 0.00064,
+     "over_limit": 0.0
+    },
+    "oracle": {
+     "missing_completed": 0.8176226551226551,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.03542309737949201,
+     "failed_waiting": 0.11369333333333333,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 0.75,
+    "buffer": {
+     "missing_completed": 0.42228354978354976,
+     "risk": 0.07736,
+     "newly_late_per_truck": 0.46681333333333336,
+     "extra_delay": 1.2454339607327327,
+     "failed_waiting": 0.51848,
+     "over_limit": 0.512
+    },
+    "simulator": {
+     "missing_completed": 0.28060966810966814,
+     "risk": 0.007600000000000001,
+     "newly_late_per_truck": 0.023426666666666665,
+     "extra_delay": 0.05626427426959926,
+     "failed_waiting": 0.04253333333333333,
+     "over_limit": 0.004
+    },
+    "oracle": {
+     "missing_completed": 0.7175541125541125,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.038461874316054426,
+     "failed_waiting": 0.22545333333333334,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 1,
+    "buffer": {
+     "missing_completed": 0.3216738816738817,
+     "risk": 0.08702666666666667,
+     "newly_late_per_truck": 0.5352933333333333,
+     "extra_delay": 1.4254784584144806,
+     "failed_waiting": 0.6281733333333333,
+     "over_limit": 0.596
+    },
+    "simulator": {
+     "missing_completed": 0.23244588744588746,
+     "risk": 0.015133333333333334,
+     "newly_late_per_truck": 0.052693333333333335,
+     "extra_delay": 0.1212984070578785,
+     "failed_waiting": 0.16310666666666665,
+     "over_limit": 0.052
+    },
+    "oracle": {
+     "missing_completed": 0.6053210678210679,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.034914474003815935,
+     "failed_waiting": 0.34172,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 1.25,
+    "buffer": {
+     "missing_completed": 0.2346969696969697,
+     "risk": 0.09310666666666667,
+     "newly_late_per_truck": 0.5868,
+     "extra_delay": 1.5587671217315084,
+     "failed_waiting": 0.71236,
+     "over_limit": 0.632
+    },
+    "simulator": {
+     "missing_completed": 0.17387806637806638,
+     "risk": 0.021173333333333336,
+     "newly_late_per_truck": 0.0808,
+     "extra_delay": 0.188091033381787,
+     "failed_waiting": 0.2895466666666667,
+     "over_limit": 0.152
+    },
+    "oracle": {
+     "missing_completed": 0.4940007215007215,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.0327097792284393,
+     "failed_waiting": 0.43870666666666663,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 1.5,
+    "buffer": {
+     "missing_completed": 0.16887445887445887,
+     "risk": 0.09646666666666667,
+     "newly_late_per_truck": 0.6136533333333333,
+     "extra_delay": 1.6273770042467164,
+     "failed_waiting": 0.76212,
+     "over_limit": 0.648
+    },
+    "simulator": {
+     "missing_completed": 0.1231024531024531,
+     "risk": 0.024226666666666667,
+     "newly_late_per_truck": 0.09753333333333333,
+     "extra_delay": 0.2280323068567022,
+     "failed_waiting": 0.393,
+     "over_limit": 0.2
+    },
+    "oracle": {
+     "missing_completed": 0.39041125541125543,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.026990223875350893,
+     "failed_waiting": 0.49174666666666667,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 2,
+    "buffer": {
+     "missing_completed": 0.09842712842712843,
+     "risk": 0.09917333333333334,
+     "newly_late_per_truck": 0.6341733333333333,
+     "extra_delay": 1.6847970412163176,
+     "failed_waiting": 0.7926133333333334,
+     "over_limit": 0.664
+    },
+    "simulator": {
+     "missing_completed": 0.06130952380952381,
+     "risk": 0.02588,
+     "newly_late_per_truck": 0.10530666666666667,
+     "extra_delay": 0.24723464226347475,
+     "failed_waiting": 0.46853333333333336,
+     "over_limit": 0.216
+    },
+    "oracle": {
+     "missing_completed": 0.24266955266955267,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.018165441042576433,
+     "failed_waiting": 0.47462666666666664,
+     "over_limit": 0.0
+    }
+   }
+  ],
+  "traffic": [
+   {
+    "factor": 0.5,
+    "buffer": {
+     "missing_completed": 0.3216738816738817,
+     "risk": 0.004293333333333334,
+     "newly_late_per_truck": 0.010119999999999999,
+     "extra_delay": 0.01611364572221455,
+     "failed_waiting": 0.6281733333333333,
+     "over_limit": 0.0
+    },
+    "simulator": {
+     "missing_completed": 0.23244588744588746,
+     "risk": 0.00012,
+     "newly_late_per_truck": 0.00025333333333333333,
+     "extra_delay": 0.00024719874448302163,
+     "failed_waiting": 0.16310666666666665,
+     "over_limit": 0.0
+    },
+    "oracle": {
+     "missing_completed": 0.7604581529581529,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.008306861395709197,
+     "failed_waiting": 0.3374933333333333,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 1,
+    "buffer": {
+     "missing_completed": 0.3216738816738817,
+     "risk": 0.08702666666666667,
+     "newly_late_per_truck": 0.5352933333333333,
+     "extra_delay": 1.4254784584144806,
+     "failed_waiting": 0.6281733333333333,
+     "over_limit": 0.596
+    },
+    "simulator": {
+     "missing_completed": 0.23244588744588746,
+     "risk": 0.015133333333333334,
+     "newly_late_per_truck": 0.052693333333333335,
+     "extra_delay": 0.1212984070578785,
+     "failed_waiting": 0.16310666666666665,
+     "over_limit": 0.052
+    },
+    "oracle": {
+     "missing_completed": 0.6053210678210679,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.034914474003815935,
+     "failed_waiting": 0.34172,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 1.5,
+    "buffer": {
+     "missing_completed": 0.3216738816738817,
+     "risk": 0.25005333333333335,
+     "newly_late_per_truck": 3.23396,
+     "extra_delay": 14.825742393867836,
+     "failed_waiting": 0.6281733333333333,
+     "over_limit": 0.812
+    },
+    "simulator": {
+     "missing_completed": 0.23244588744588746,
+     "risk": 0.08757333333333334,
+     "newly_late_per_truck": 0.8637066666666667,
+     "extra_delay": 3.6066109925056247,
+     "failed_waiting": 0.16310666666666665,
+     "over_limit": 0.46
+    },
+    "oracle": {
+     "missing_completed": 0.45835497835497835,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.4171310032269519,
+     "failed_waiting": 0.3038933333333333,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 2,
+    "buffer": {
+     "missing_completed": 0.3216738816738817,
+     "risk": 0.38581333333333334,
+     "newly_late_per_truck": 6.889693333333334,
+     "extra_delay": 50.181234834201526,
+     "failed_waiting": 0.6281733333333333,
+     "over_limit": 0.828
+    },
+    "simulator": {
+     "missing_completed": 0.23244588744588746,
+     "risk": 0.16833333333333333,
+     "newly_late_per_truck": 2.8295733333333333,
+     "extra_delay": 19.168791586295733,
+     "failed_waiting": 0.16310666666666665,
+     "over_limit": 0.48
+    },
+    "oracle": {
+     "missing_completed": 0.3487626262626263,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 5.673442423300751,
+     "failed_waiting": 0.25276,
+     "over_limit": 0.0
+    }
+   }
+  ],
+  "prep_noise": [
+   {
+    "factor": 0,
+    "buffer": {
+     "missing_completed": 0.3216738816738817,
+     "risk": 0.08702666666666667,
+     "newly_late_per_truck": 0.5352933333333333,
+     "extra_delay": 1.4254784584144806,
+     "failed_waiting": 0.6281733333333333,
+     "over_limit": 0.596
+    },
+    "simulator": {
+     "missing_completed": 0.23244588744588746,
+     "risk": 0.015133333333333334,
+     "newly_late_per_truck": 0.052693333333333335,
+     "extra_delay": 0.1212984070578785,
+     "failed_waiting": 0.16310666666666665,
+     "over_limit": 0.052
+    },
+    "oracle": {
+     "missing_completed": 0.6053210678210679,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.034914474003815935,
+     "failed_waiting": 0.34172,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 0.2,
+    "buffer": {
+     "missing_completed": 0.3147943722943723,
+     "risk": 0.08953333333333333,
+     "newly_late_per_truck": 0.5541466666666667,
+     "extra_delay": 1.4727352609842113,
+     "failed_waiting": 0.6644533333333333,
+     "over_limit": 0.6
+    },
+    "simulator": {
+     "missing_completed": 0.2222979797979798,
+     "risk": 0.016986666666666667,
+     "newly_late_per_truck": 0.06189333333333333,
+     "extra_delay": 0.1404361054666767,
+     "failed_waiting": 0.20050666666666667,
+     "over_limit": 0.096
+    },
+    "oracle": {
+     "missing_completed": 0.5991991341991342,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.0369944018847489,
+     "failed_waiting": 0.36418666666666666,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 0.4,
+    "buffer": {
+     "missing_completed": 0.3101731601731602,
+     "risk": 0.09113333333333334,
+     "newly_late_per_truck": 0.5675333333333333,
+     "extra_delay": 1.5077142023535703,
+     "failed_waiting": 0.69656,
+     "over_limit": 0.616
+    },
+    "simulator": {
+     "missing_completed": 0.20731601731601731,
+     "risk": 0.018413333333333334,
+     "newly_late_per_truck": 0.06757333333333333,
+     "extra_delay": 0.15306591943948014,
+     "failed_waiting": 0.2547466666666667,
+     "over_limit": 0.12
+    },
+    "oracle": {
+     "missing_completed": 0.5803607503607504,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.03606366955510224,
+     "failed_waiting": 0.42175999999999997,
+     "over_limit": 0.0
+    }
+   },
+   {
+    "factor": 0.6,
+    "buffer": {
+     "missing_completed": 0.30738455988455987,
+     "risk": 0.09204000000000001,
+     "newly_late_per_truck": 0.5735333333333333,
+     "extra_delay": 1.5227643494072927,
+     "failed_waiting": 0.71116,
+     "over_limit": 0.624
+    },
+    "simulator": {
+     "missing_completed": 0.19841630591630594,
+     "risk": 0.01882666666666667,
+     "newly_late_per_truck": 0.06898666666666667,
+     "extra_delay": 0.15478336315356706,
+     "failed_waiting": 0.28330666666666665,
+     "over_limit": 0.124
+    },
+    "oracle": {
+     "missing_completed": 0.5623196248196248,
+     "risk": 0.0,
+     "newly_late_per_truck": 0.0,
+     "extra_delay": 0.036323675394372285,
+     "failed_waiting": 0.4666133333333333,
+     "over_limit": 0.0
+    }
+   }
+  ]
+ },
+ "curves": {
+  "simulator": [
+   {
+    "setting": 0,
+    "completed": 0.045843518518518526,
+    "risk": 8.666666666666663e-05,
+    "newly_late": 0.00017999999999999998,
+    "extra_delay": 0.0003382783938350996
+   },
+   {
+    "setting": 0.01,
+    "completed": 0.1252222222222222,
+    "risk": 0.0019700000000000017,
+    "newly_late": 0.005019999999999999,
+    "extra_delay": 0.011718055625340774
+   },
+   {
+    "setting": 0.02,
+    "completed": 0.16213333333333338,
+    "risk": 0.004696666666666668,
+    "newly_late": 0.013446666666666666,
+    "extra_delay": 0.0316218750394446
+   },
+   {
+    "setting": 0.03,
+    "completed": 0.1890342592592593,
+    "risk": 0.007356666666666659,
+    "newly_late": 0.02260666666666669,
+    "extra_delay": 0.05380530894498933
+   },
+   {
+    "setting": 0.05,
+    "completed": 0.23822407407407406,
+    "risk": 0.01475333333333333,
+    "newly_late": 0.05268333333333334,
+    "extra_delay": 0.1271077433697039
+   },
+   {
+    "setting": 0.07,
+    "completed": 0.2709629629629631,
+    "risk": 0.022376666666666677,
+    "newly_late": 0.08932666666666672,
+    "extra_delay": 0.21757687772620793
+   },
+   {
+    "setting": 0.1,
+    "completed": 0.31848796296296333,
+    "risk": 0.03520666666666668,
+    "newly_late": 0.16339333333333342,
+    "extra_delay": 0.40072379543830977
+   },
+   {
+    "setting": 0.15,
+    "completed": 0.3833194444444451,
+    "risk": 0.061070000000000006,
+    "newly_late": 0.33429000000000025,
+    "extra_delay": 0.8326442107951437
+   },
+   {
+    "setting": 0.2,
+    "completed": 0.44056851851851886,
+    "risk": 0.08661666666666659,
+    "newly_late": 0.5461466666666664,
+    "extra_delay": 1.3893731019337978
+   },
+   {
+    "setting": 0.25,
+    "completed": 0.4909129629629635,
+    "risk": 0.11589666666666668,
+    "newly_late": 0.8322033333333336,
+    "extra_delay": 2.165179065951621
+   },
+   {
+    "setting": 0.3,
+    "completed": 0.5355212962962974,
+    "risk": 0.14656666666666662,
+    "newly_late": 1.1868233333333342,
+    "extra_delay": 3.1506995828548754
+   },
+   {
+    "setting": 0.4,
+    "completed": 0.6102083333333339,
+    "risk": 0.20534333333333332,
+    "newly_late": 2.024139999999999,
+    "extra_delay": 5.602764442087555
+   },
+   {
+    "setting": 0.5,
+    "completed": 0.6783703703703695,
+    "risk": 0.27286999999999995,
+    "newly_late": 3.2270933333333303,
+    "extra_delay": 9.319655793638331
+   },
+   {
+    "setting": 0.7,
+    "completed": 0.7876666666666653,
+    "risk": 0.3693499999999999,
+    "newly_late": 5.934306666666679,
+    "extra_delay": 18.78243162577688
+   },
+   {
+    "setting": 1.0,
+    "completed": 0.9260712962962916,
+    "risk": 0.4649166666666667,
+    "newly_late": 13.057026666666678,
+    "extra_delay": 56.66791074516695
+   }
+  ],
+  "fixed": [
+   {
+    "setting": 0,
+    "completed": 0.0,
+    "risk": 0.0,
+    "newly_late": 0.0,
+    "extra_delay": 0.0
+   },
+   {
+    "setting": 1,
+    "completed": 0.0,
+    "risk": 0.05927666666666662,
+    "newly_late": 0.21907999999999953,
+    "extra_delay": 0.6347093417245095
+   },
+   {
+    "setting": 2,
+    "completed": 0.006583333333333335,
+    "risk": 0.08636999999999988,
+    "newly_late": 0.5339433333333323,
+    "extra_delay": 1.5693990792217782
+   },
+   {
+    "setting": 3,
+    "completed": 0.07101574074074078,
+    "risk": 0.11349333333333335,
+    "newly_late": 0.9578433333333312,
+    "extra_delay": 2.876433036143782
+   },
+   {
+    "setting": 4,
+    "completed": 0.14679259259259247,
+    "risk": 0.14329666666666646,
+    "newly_late": 1.5091299999999959,
+    "extra_delay": 4.645123004259873
+   },
+   {
+    "setting": 5,
+    "completed": 0.23008425925925932,
+    "risk": 0.17737666666666632,
+    "newly_late": 2.2124499999999987,
+    "extra_delay": 6.994770588110385
+   },
+   {
+    "setting": 6,
+    "completed": 0.3161731481481479,
+    "risk": 0.21388333333333281,
+    "newly_late": 3.084576666666669,
+    "extra_delay": 10.065796465000936
+   },
+   {
+    "setting": 7,
+    "completed": 0.40723240740740707,
+    "risk": 0.2528799999999997,
+    "newly_late": 4.134273333333342,
+    "extra_delay": 13.966573315831251
+   },
+   {
+    "setting": 8,
+    "completed": 0.5022564814814815,
+    "risk": 0.2920499999999999,
+    "newly_late": 5.336630000000009,
+    "extra_delay": 18.708774214986875
+   },
+   {
+    "setting": 9,
+    "completed": 0.5977499999999997,
+    "risk": 0.33029666666666624,
+    "newly_late": 6.640273333333336,
+    "extra_delay": 24.17590729500118
+   },
+   {
+    "setting": 10,
+    "completed": 0.6862046296296281,
+    "risk": 0.36502666666666655,
+    "newly_late": 7.977966666666669,
+    "extra_delay": 30.121828015622242
+   },
+   {
+    "setting": 11,
+    "completed": 0.7592916666666663,
+    "risk": 0.3960966666666668,
+    "newly_late": 9.273030000000006,
+    "extra_delay": 36.24220080982575
+   },
+   {
+    "setting": 12,
+    "completed": 0.816330555555555,
+    "risk": 0.4213266666666663,
+    "newly_late": 10.487486666666666,
+    "extra_delay": 42.32915549177794
+   },
+   {
+    "setting": 13,
+    "completed": 0.8619759259259255,
+    "risk": 0.4417533333333337,
+    "newly_late": 11.592453333333331,
+    "extra_delay": 48.194451735581374
+   },
+   {
+    "setting": 14,
+    "completed": 0.8983981481481477,
+    "risk": 0.45722000000000007,
+    "newly_late": 12.561250000000012,
+    "extra_delay": 53.66271518357748
+   },
+   {
+    "setting": 15,
+    "completed": 0.9272111111111092,
+    "risk": 0.46968333333333334,
+    "newly_late": 13.385160000000024,
+    "extra_delay": 58.59331543892257
+   }
+  ],
+  "buffer": [
+   {
+    "setting": -10,
+    "completed": 0.004242592592592593,
+    "risk": 1e-05,
+    "newly_late": 1.3333333333333335e-05,
+    "extra_delay": 1.953516922858744e-05
+   },
+   {
+    "setting": -9,
+    "completed": 0.01305185185185185,
+    "risk": 3e-05,
+    "newly_late": 5.333333333333334e-05,
+    "extra_delay": 0.0001454602240804285
+   },
+   {
+    "setting": -8,
+    "completed": 0.0296148148148148,
+    "risk": 0.0001433333333333332,
+    "newly_late": 0.00030999999999999995,
+    "extra_delay": 0.0008661745447740227
+   },
+   {
+    "setting": -7,
+    "completed": 0.0493037037037037,
+    "risk": 0.0006000000000000001,
+    "newly_late": 0.0014066666666666672,
+    "extra_delay": 0.0037322377061908955
+   },
+   {
+    "setting": -6,
+    "completed": 0.07373703703703703,
+    "risk": 0.0016933333333333355,
+    "newly_late": 0.004836666666666667,
+    "extra_delay": 0.012723850354772536
+   },
+   {
+    "setting": -5,
+    "completed": 0.10400648148148138,
+    "risk": 0.004320000000000003,
+    "newly_late": 0.014089999999999991,
+    "extra_delay": 0.03700103406803096
+   },
+   {
+    "setting": -4,
+    "completed": 0.13994074074074075,
+    "risk": 0.009599999999999989,
+    "newly_late": 0.03527333333333333,
+    "extra_delay": 0.09320104516699396
+   },
+   {
+    "setting": -3,
+    "completed": 0.18022870370370375,
+    "risk": 0.019250000000000003,
+    "newly_late": 0.08007666666666671,
+    "extra_delay": 0.21069406596301332
+   },
+   {
+    "setting": -2,
+    "completed": 0.22747870370370374,
+    "risk": 0.035040000000000036,
+    "newly_late": 0.1675233333333332,
+    "extra_delay": 0.4425881397189008
+   },
+   {
+    "setting": -1,
+    "completed": 0.2798287037037038,
+    "risk": 0.05848666666666667,
+    "newly_late": 0.32392999999999966,
+    "extra_delay": 0.862525313900384
+   },
+   {
+    "setting": 0,
+    "completed": 0.33458055555555616,
+    "risk": 0.0898433333333333,
+    "newly_late": 0.5767099999999996,
+    "extra_delay": 1.5600918577241538
+   },
+   {
+    "setting": 1,
+    "completed": 0.3914694444444446,
+    "risk": 0.13146666666666668,
+    "newly_late": 0.9756766666666666,
+    "extra_delay": 2.6927920221090327
+   },
+   {
+    "setting": 2,
+    "completed": 0.45118888888888936,
+    "risk": 0.1804466666666667,
+    "newly_late": 1.557713333333332,
+    "extra_delay": 4.398178423776905
+   },
+   {
+    "setting": 3,
+    "completed": 0.5142879629629632,
+    "risk": 0.23379666666666676,
+    "newly_late": 2.34745,
+    "extra_delay": 6.804891238488297
+   },
+   {
+    "setting": 4,
+    "completed": 0.5792842592592595,
+    "risk": 0.27703333333333285,
+    "newly_late": 3.2967866666666668,
+    "extra_delay": 9.847416784147441
+   },
+   {
+    "setting": 5,
+    "completed": 0.6415675925925922,
+    "risk": 0.31755999999999995,
+    "newly_late": 4.375870000000002,
+    "extra_delay": 13.520339227100644
+   },
+   {
+    "setting": 6,
+    "completed": 0.6982601851851846,
+    "risk": 0.35474333333333363,
+    "newly_late": 5.570593333333329,
+    "extra_delay": 17.82145224334695
+   },
+   {
+    "setting": 7,
+    "completed": 0.7503444444444447,
+    "risk": 0.3874733333333329,
+    "newly_late": 6.842050000000009,
+    "extra_delay": 22.731717758822985
+   },
+   {
+    "setting": 8,
+    "completed": 0.7975620370370368,
+    "risk": 0.4161700000000001,
+    "newly_late": 8.156923333333324,
+    "extra_delay": 28.167080442347366
+   },
+   {
+    "setting": 9,
+    "completed": 0.8397194444444434,
+    "risk": 0.4392566666666662,
+    "newly_late": 9.453869999999993,
+    "extra_delay": 33.966891119763034
+   },
+   {
+    "setting": 10,
+    "completed": 0.8761453703703694,
+    "risk": 0.45683666666666667,
+    "newly_late": 10.681676666666673,
+    "extra_delay": 39.91489045991903
+   },
+   {
+    "setting": 11,
+    "completed": 0.9059898148148147,
+    "risk": 0.4701766666666669,
+    "newly_late": 11.791173333333344,
+    "extra_delay": 45.781696453131524
+   },
+   {
+    "setting": 12,
+    "completed": 0.9297620370370355,
+    "risk": 0.47940999999999984,
+    "newly_late": 12.757073333333347,
+    "extra_delay": 51.371152964689344
+   }
+  ]
+ },
+ "timing": {
+  "machine": "arm64, Python 3.12.12, one process",
+  "decisions": 110,
+  "median_ms": 23.216437504743226,
+  "p95_ms": 25.726818746625213,
+  "max_ms": 27.923209010623395,
+  "simpy_ms_per_run": 0.3700406250572996,
+  "simpy_seconds_per_decision": 5.920650000916794
+ }
+}
