@@ -118,7 +118,7 @@ function DemoNote() {
   return (
     <p>
       This demo runs the Python engine in your browser. What you do here is not sent to a server and is gone when you
-      reload.
+      reload. <a href="https://github.com/kaankuzu1/dispatch-decision-simulator">Source code and results</a>
       <span role="status" className={state}>
         {{ loading: "Starting the simulation engine…", ready: "", failed: api.unavailable }[state]}
       </span>
